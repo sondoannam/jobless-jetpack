@@ -9,7 +9,9 @@ import {
 import { parseWebEnv } from "../../env.js";
 import { createHttpClient } from "../../lib/http.js";
 
-export async function fetchHealth(http: AxiosInstance): Promise<HealthResponse> {
+export async function fetchHealth(
+  http: AxiosInstance,
+): Promise<HealthResponse> {
   const response = await http.get<unknown>("/api/v1/health");
   return HealthResponseSchema.parse(response.data);
 }

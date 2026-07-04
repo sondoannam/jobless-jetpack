@@ -121,17 +121,21 @@ pnpm install --frozen-lockfile
 Root workspace commands:
 
 ```bash
+cp .env.example .env
+pnpm dev
 pnpm format:check
 pnpm build
 pnpm lint
 pnpm typecheck
 pnpm test
+pnpm test:e2e
 ```
 
-The root pnpm/Turborepo contract is implemented. No application package exists
-yet, so Turborepo correctly reports zero package tasks until the API or web
-shell is selected and added.
+The production foundation includes shared TypeScript/ESLint configuration,
+runtime-validated transport contracts, a NestJS API at
+`http://localhost:3001/api/v1`, and a TanStack Start web application at
+`http://localhost:3000`.
 
-The next candidate slice is the NestJS API shell with an environment parser and
-health endpoint. Database, queue, storage, authentication, and domain behavior
-remain separate stories.
+Database, queue, storage, authentication, and domain behavior remain separate
+stories. The next candidate is local PostgreSQL, Redis, and MinIO
+infrastructure with deterministic health proof.

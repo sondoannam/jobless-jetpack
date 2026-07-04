@@ -37,14 +37,14 @@ Query, Axios, Zustand, Tailwind CSS 4, Playwright.
 - Modify: `package.json`
 - Modify: `pnpm-lock.yaml`
 
-- [ ] Write Node tests that assert the config files and package exports exist,
+- [x] Write Node tests that assert the config files and package exports exist,
   strict mode is active, Node uses `NodeNext`, React uses `react-jsx`, and the
   ESLint exports are flat-config arrays.
-- [ ] Run both tests before creating configuration files and confirm they fail
+- [x] Run both tests before creating configuration files and confirm they fail
   because the package files are absent.
-- [ ] Add the minimum configuration packages and exact dependency versions
+- [x] Add the minimum configuration packages and exact dependency versions
   allowed by the 24-hour release cooldown.
-- [ ] Implement strict configurations with:
+- [x] Implement strict configurations with:
 
 ```json
 {
@@ -58,10 +58,10 @@ Query, Axios, Zustand, Tailwind CSS 4, Playwright.
 }
 ```
 
-- [ ] Export `base`, `node`, and `react` ESLint arrays. Node globals belong only
+- [x] Export `base`, `node`, and `react` ESLint arrays. Node globals belong only
   in the Node export; browser globals and React Hooks rules belong only in the
   React export.
-- [ ] Run:
+- [x] Run:
 
 ```bash
 pnpm --filter @jobless-jetpack/typescript-config test
@@ -86,9 +86,9 @@ Expected: all configuration tests and root orchestration pass.
 - Create: `packages/contracts/src/contracts.test.ts`
 - Modify: `pnpm-lock.yaml`
 
-- [ ] Write failing tests for canonical and malformed health/error payloads.
-- [ ] Confirm RED because the schemas do not exist.
-- [ ] Implement:
+- [x] Write failing tests for canonical and malformed health/error payloads.
+- [x] Confirm RED because the schemas do not exist.
+- [x] Implement:
 
 ```ts
 export const HealthResponseSchema = z.object({
@@ -114,9 +114,9 @@ export const ApiErrorSchema = z.object({
 export type ApiError = z.infer<typeof ApiErrorSchema>;
 ```
 
-- [ ] Export only `health`, `errors`, and the package index. Do not add domain,
+- [x] Export only `health`, `errors`, and the package index. Do not add domain,
   database, service, or UI types.
-- [ ] Run the story proof commands and confirm declaration output exists.
+- [x] Run the story proof commands and confirm declaration output exists.
 
 ## Task 3: NestJS API configuration boundary (`US-004`)
 
@@ -132,7 +132,7 @@ export type ApiError = z.infer<typeof ApiErrorSchema>;
 - Create: `apps/api/src/config/app-config.ts`
 - Create: `apps/api/src/config/app-config.test.ts`
 
-- [ ] Write failing tests that reject missing/invalid environment values and
+- [x] Write failing tests that reject missing/invalid environment values and
   accept:
 
 ```ts
@@ -145,12 +145,12 @@ export type ApiError = z.infer<typeof ApiErrorSchema>;
 }
 ```
 
-- [ ] Confirm RED because `parseAppConfig` does not exist.
-- [ ] Implement a backend-local Zod schema. It must return typed values with a
+- [x] Confirm RED because `parseAppConfig` does not exist.
+- [x] Implement a backend-local Zod schema. It must return typed values with a
   numeric port and normalized origin.
-- [ ] Keep configuration types inside `apps/api`; do not export them through
+- [x] Keep configuration types inside `apps/api`; do not export them through
   `@jobless-jetpack/contracts`.
-- [ ] Run the config tests, lint, and typecheck.
+- [x] Run the config tests, lint, and typecheck.
 
 ## Task 4: NestJS HTTP foundation (`US-004`)
 
@@ -165,7 +165,7 @@ export type ApiError = z.infer<typeof ApiErrorSchema>;
 - Create: `apps/api/src/main.ts`
 - Create: `apps/api/src/app.e2e.test.ts`
 
-- [ ] Write HTTP integration tests first for:
+- [x] Write HTTP integration tests first for:
 
 ```text
 GET /api/v1/health -> 200 and HealthResponseSchema parses
@@ -175,14 +175,14 @@ responses include Helmet security headers
 configured CORS origin is allowed
 ```
 
-- [ ] Confirm RED because the NestJS application factory does not exist.
-- [ ] Implement one reusable `createApp()` bootstrap used by production and
+- [x] Confirm RED because the NestJS application factory does not exist.
+- [x] Implement one reusable `createApp()` bootstrap used by production and
   tests.
-- [ ] Configure Pino request logging, request IDs, Helmet, CORS, URI prefix,
+- [x] Configure Pino request logging, request IDs, Helmet, CORS, URI prefix,
   global exception mapping, Swagger outside production, and shutdown hooks.
-- [ ] Implement the health controller through Terminus without database or
+- [x] Implement the health controller through Terminus without database or
   provider indicators.
-- [ ] Run API tests, lint, typecheck, and build.
+- [x] Run API tests, lint, typecheck, and build.
 
 ## Task 5: TanStack Start transport and state boundaries (`US-005`)
 
@@ -198,7 +198,7 @@ configured CORS origin is allowed
 - Create: `apps/web/src/features/system/health.query.ts`
 - Create: `apps/web/src/features/system/health.query.test.ts`
 
-- [ ] Write failing tests that prove:
+- [x] Write failing tests that prove:
 
 ```text
 valid health JSON returns HealthResponse
@@ -207,13 +207,13 @@ missing VITE_API_BASE_URL fails configuration parsing
 Axios uses the configured base URL and timeout
 ```
 
-- [ ] Confirm RED because the client and parser do not exist.
-- [ ] Implement a configured Axios instance and parse `response.data` as
+- [x] Confirm RED because the client and parser do not exist.
+- [x] Implement a configured Axios instance and parse `response.data` as
   `unknown` through `HealthResponseSchema`.
-- [ ] Expose health data through reusable TanStack `queryOptions`.
-- [ ] Install Zustand but create no store until a real client-only state owner
+- [x] Expose health data through reusable TanStack `queryOptions`.
+- [x] Install Zustand but create no store until a real client-only state owner
   exists.
-- [ ] Run focused web tests, lint, and typecheck.
+- [x] Run focused web tests, lint, and typecheck.
 
 ## Task 6: TanStack Start document and routes (`US-005`)
 
@@ -227,14 +227,14 @@ Axios uses the configured base URL and timeout
 - Create: `apps/web/src/styles/app.css`
 - Create: `apps/web/src/routes/index.test.tsx`
 
-- [ ] Write component tests first for connected, loading, and error states.
-- [ ] Confirm RED because the route components do not exist.
-- [ ] Implement QueryClient router context, global metadata, stylesheet,
+- [x] Write component tests first for connected, loading, and error states.
+- [x] Confirm RED because the route components do not exist.
+- [x] Implement QueryClient router context, global metadata, stylesheet,
   error/not-found boundaries, and development-only devtools.
-- [ ] Use Tailwind CSS v4 through `@tailwindcss/vite`.
-- [ ] Render an honest application-foundation page with API connectivity, not a
+- [x] Use Tailwind CSS v4 through `@tailwindcss/vite`.
+- [x] Render an honest application-foundation page with API connectivity, not a
   fake dashboard.
-- [ ] Run web tests, lint, typecheck, and production build.
+- [x] Run web tests, lint, typecheck, and production build.
 
 ## Task 7: Integrated development and browser proof (`US-006`)
 
@@ -247,7 +247,7 @@ Axios uses the configured base URL and timeout
 - Modify: `.gitignore`
 - Modify: `pnpm-lock.yaml`
 
-- [ ] Write the Playwright test first:
+- [x] Write the Playwright test first:
 
 ```ts
 test("renders API connectivity", async ({ page }) => {
@@ -257,13 +257,13 @@ test("renders API connectivity", async ({ page }) => {
 });
 ```
 
-- [ ] Confirm RED before the API and web process orchestration exists.
-- [ ] Add `dev:api`, `dev:web`, `dev`, and `test:e2e` root scripts with explicit
+- [x] Confirm RED before the API and web process orchestration exists.
+- [x] Add `dev:api`, `dev:web`, `dev`, and `test:e2e` root scripts with explicit
   ports and environment.
-- [ ] Configure Playwright `webServer` entries for API and web processes.
-- [ ] Keep secrets out of `.env.example`; include only local non-sensitive
+- [x] Configure Playwright `webServer` entries for API and web processes.
+- [x] Keep secrets out of `.env.example`; include only local non-sensitive
   defaults.
-- [ ] Run the browser test and inspect the page through the in-app browser.
+- [x] Run the browser test and inspect the page through the in-app browser.
 
 ## Task 8: Continuous integration and final proof (`US-006`)
 
@@ -274,11 +274,11 @@ test("renders API connectivity", async ({ page }) => {
 - Modify: `docs/stories/backlog.md`
 - Modify: story files `US-002` through `US-006`
 
-- [ ] Add CI using Node 24.14.1, pnpm 11.7.0, frozen install, Playwright browser
+- [x] Add CI using Node 24.14.1, pnpm 11.7.0, frozen install, Playwright browser
   installation, format, lint, typecheck, test, build, and E2E.
-- [ ] Update local setup and command documentation.
-- [ ] Mark each story implemented only after its own verification succeeds.
-- [ ] Run:
+- [x] Update local setup and command documentation.
+- [x] Mark each story implemented only after its own verification succeeds.
+- [x] Run:
 
 ```bash
 pnpm install --frozen-lockfile
@@ -300,7 +300,7 @@ entropy is zero, and only initiative files are changed.
 
 ## Task 9: Durable completion evidence
 
-- [ ] Update proof flags separately:
+- [x] Update proof flags separately:
 
 ```text
 US-002 unit=yes
@@ -310,7 +310,7 @@ US-005 unit=yes
 US-006 integration=yes e2e=yes platform=yes
 ```
 
-- [ ] Record a standard or detailed trace linked to intake `4`, with `US-002`
+- [x] Record a standard or detailed trace linked to intake `4`, with `US-002`
   as the primary story and the remaining stories listed in notes.
-- [ ] Re-run trace scoring and the complete verification ladder before claiming
+- [x] Re-run trace scoring and the complete verification ladder before claiming
   completion.

@@ -37,14 +37,14 @@ Implemented by `US-001`:
 
 ## Next Candidate Slice
 
-**NestJS API shell**
+**Local infrastructure**
 
-Add the first real workspace package with:
+Add:
 
-- NestJS application entrypoint.
-- Parsed environment configuration.
-- Health endpoint.
-- Unit and HTTP integration proof.
+- PostgreSQL, Redis, and MinIO through Docker Compose.
+- Health checks and deterministic bucket initialization.
+- Environment documentation without domain schema.
+- Platform smoke proof.
 
-Keep PostgreSQL schema, authentication, queues, storage integration, and domain
-CRUD out of the API-shell slice.
+Keep domain schema, authentication, queue processors, and product CRUD out of
+the infrastructure slice.

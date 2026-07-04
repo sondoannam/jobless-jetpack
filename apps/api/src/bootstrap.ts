@@ -36,10 +36,7 @@ export async function createApp(
   return app;
 }
 
-function configureSwagger(
-  app: INestApplication,
-  config: AppConfig,
-): void {
+function configureSwagger(app: INestApplication, config: AppConfig): void {
   const document = SwaggerModule.createDocument(
     app,
     new DocumentBuilder()

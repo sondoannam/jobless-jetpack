@@ -6,9 +6,11 @@ import { fetchHealth } from "./health.query.js";
 
 describe("web configuration", () => {
   it("requires an absolute API base URL", () => {
-    expect(parseWebEnv({ VITE_API_BASE_URL: "http://localhost:3001" })).toEqual({
-      apiBaseUrl: "http://localhost:3001",
-    });
+    expect(parseWebEnv({ VITE_API_BASE_URL: "http://localhost:3001" })).toEqual(
+      {
+        apiBaseUrl: "http://localhost:3001",
+      },
+    );
     expect(() => parseWebEnv({})).toThrow();
   });
 });

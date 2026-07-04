@@ -7,5 +7,7 @@ engineStrict: true
 sharedWorkspaceLockfile: true
 minimumReleaseAge: 1440
 minimumReleaseAgeStrict: true
+overrides:
+  multer: 2.2.0
 allowBuilds:
   "@scarf/scarf": false

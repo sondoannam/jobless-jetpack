@@ -15,9 +15,7 @@ export class ApiExceptionFilter implements ExceptionFilter {
     const request = context.getRequest<Request>();
     const response = context.getResponse<Response>();
     const statusCode =
-      exception instanceof HttpException
-        ? exception.getStatus()
-        : 500;
+      exception instanceof HttpException ? exception.getStatus() : 500;
 
     const body: ApiError = {
       statusCode,
@@ -50,14 +48,9 @@ export class ApiExceptionFilter implements ExceptionFilter {
     const response = exception.getResponse();
 
     if (typeof response === "string") return response;
-    if (
-      typeof response === "object" &&
-      "message" in response
-    ) {
+    if (typeof response === "object" && "message" in response) {
       const message = response.message;
-      return Array.isArray(message)
-        ? message.join(", ")
-        : String(message);
+      return Array.isArray(message) ? message.join(", ") : String(message);
     }
 
     return exception.message;
