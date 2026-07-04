@@ -14,8 +14,7 @@
       "dependsOn": ["^lint"]
     },
     "typecheck": {
-      "dependsOn": ["^typecheck"],
-      "outputs": ["*.tsbuildinfo"]
+      "dependsOn": ["^typecheck"]
     },
     "test": {
       "dependsOn": ["^test"],

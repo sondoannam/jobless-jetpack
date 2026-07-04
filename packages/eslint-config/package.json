@@ -1,0 +1,27 @@
+{
+  "name": "@jobless-jetpack/eslint-config",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    "./base": "./base.js",
+    "./node": "./node.js",
+    "./react": "./react.js"
+  },
+  "scripts": {
+    "build": "node --test test/config.test.mjs",
+    "lint": "node --check base.js && node --check node.js && node --check react.js",
+    "test": "node --test test/config.test.mjs",
+    "typecheck": "node --test test/config.test.mjs"
+  },
+  "dependencies": {
+    "@eslint/js": "^10.0.1",
+    "eslint-plugin-react-hooks": "^7.1.1",
+    "eslint-plugin-react-refresh": "^0.5.3",
+    "globals": "^17.7.0",
+    "typescript-eslint": "^8.62.1"
+  },
+  "peerDependencies": {
+    "eslint": "^10.0.0"
+  }
+}
