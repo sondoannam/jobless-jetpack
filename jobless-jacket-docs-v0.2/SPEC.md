@@ -1,6 +1,6 @@
 # Jobless Jetpack — SPEC.md
 
-Version: `0.1`  
+Version: `0.2`
 Status: Draft for architecture/design discussion  
 Owner: Son  
 Product type: Local-first AI productivity tool for job application workflow  

@@ -1,6 +1,10 @@
-# Career Vault Docs v0.2
+# Jobless Jetpack Docs v0.2
 
-This folder contains early design documents for Son's JD-to-CV Tailoring Agent.
+This folder contains the v0.2 seed design documents for Jobless Jetpack.
+
+These files are historical input for the first Harness product intake. Living
+product truth is maintained under `docs/product/`, `docs/ARCHITECTURE.md`,
+selected story packets, decisions, and executable proof.
 
 ## Current Documents
 

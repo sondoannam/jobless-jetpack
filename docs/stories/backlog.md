@@ -1,7 +1,7 @@
 # Story Backlog
 
-This backlog will be populated after a user provides a project spec or selects a
-specific initiative.
+This backlog maps the accepted Jobless Jetpack product direction into candidate
+epics. It is a delivery map, not an implementation claim.
 
 Do not create every possible story packet up front. Create story packets when
 the work is selected or when a product decision needs a durable place to land.
@@ -10,4 +10,32 @@ the work is selected or when a product decision needs a durable place to land.
 
 | Epic | Description | Status |
 | --- | --- | --- |
-| TBD | Add candidate epics after spec intake | unsliced |
+| E00 Product foundation | Seed intake, living contracts, workflow and architecture decisions | active |
+| E01 Local application foundation | pnpm/Turborepo, local services, Prisma connection, API and web shells | next candidate |
+| E02 Authentication | Seed administrator, login, protected routes, rotation, logout | unsliced |
+| E03 Career profile vault | YAML validation, normalized versions, active snapshot, history | unsliced |
+| E04 JD workspace | Text/PDF/DOCX intake, extraction, dashboard, metadata, archive | unsliced |
+| E05 JD analysis | Provider-backed structured analysis, review, retries, run logs | unsliced |
+| E06 Tailoring plan | Strategy, evidence selection, review, notes, regeneration | unsliced |
+| E07 Resume generation | Structured package, claims trace, gap and review reports | unsliced |
+| E08 Resume review and PDF | Markdown versions, ATS renderer, page warning, download | unsliced |
+| E09 Application tracking | Applied/rejected/archive lifecycle and notes | unsliced |
+| E10 Provider and prompt operations | LLM adapters, prompt versions, failure handling, evaluation | unsliced |
+| E11 Portfolio readiness | Sample-data demo, deployment guide, privacy-safe case study | deferred |
+
+## Next Candidate Slice
+
+**Monorepo foundation**
+
+Create only:
+
+- Root pnpm workspace and Turborepo configuration.
+- `apps/web` and `apps/api` shells.
+- Shared root quality scripts.
+- Documented runtime requirements.
+- A web-to-API health smoke path.
+
+Keep PostgreSQL schema, authentication, queues, storage integration, and domain
+CRUD out of this first slice. The feature-intake rules allow this bounded
+initial scaffold to remain a tiny lane when it does not introduce those
+behaviors.

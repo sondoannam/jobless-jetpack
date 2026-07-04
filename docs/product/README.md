@@ -1,14 +1,19 @@
 # Product Docs
 
-This directory is intentionally generic and mostly empty in Harness v0.
+This directory is the living product contract for **Jobless Jetpack**.
 
-When a user provides a project spec, derive smaller product contract files here
-instead of keeping one large spec as the living plan. Name files by the product
-domains that actually exist in that spec, for example `overview.md`,
-`billing.md`, `workflows.md`, `permissions.md`, or `api-conventions.md`.
+Read:
 
-Do not create domain files before the spec just to fill the folder. Empty
-structure is healthier than fake product truth.
+- `overview.md` — purpose, users, scope, strategies, MVP, and v1.
+- `workflow.md` — staged generation and application lifecycle.
+- `truth-and-evidence.md` — non-negotiable claim and evidence rules.
+- `artifacts.md` — source, review, storage, and application artifacts.
+- `roadmap.md` — candidate delivery sequence without implementation claims.
+
+The v0.2 documents under `jobless-jacket-docs-v0.2/` are seed input and
+historical context. When a living contract and the seed differ, resolve the
+difference through intake and a decision record rather than silently editing
+both as parallel sources of truth.
 
 ## Update Rule
 

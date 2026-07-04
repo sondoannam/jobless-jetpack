@@ -1,6 +1,29 @@
 # Agent Instructions
 
-Add project-specific agent instructions here.
+## Project
+
+This repository builds **Jobless Jetpack**, a local-first, evidence-backed job
+application cockpit for turning a job description into a truthful tailored
+resume package and ATS-friendly PDF.
+
+Before product work:
+
+- Treat `jobless-jacket-docs-v0.2/` as seed input and historical context.
+- Treat `docs/product/`, `docs/ARCHITECTURE.md`, selected story packets, and
+  executable proof as living truth.
+- Never claim application behavior exists until source and validation prove it.
+- Preserve the truthfulness and evidence-tracing rules in
+  `docs/product/truth-and-evidence.md`.
+
+## Project Workflow
+
+Use this repository's Harness lifecycle for intake, planning, stories,
+decisions, validation, and traces.
+
+Do **not** use Khuym skills in this repository. Khuym expects a project
+structure and phase workflow that conflicts with the installed Harness
+framework. Other skills may assist implementation only when they preserve
+Harness as the source of workflow truth.
 
 <!-- HARNESS:BEGIN -->
 ## Harness

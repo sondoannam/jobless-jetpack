@@ -1,133 +1,214 @@
-# Architecture
+# Jobless Jetpack Architecture
 
-No application stack is selected yet.
+## Status
 
-No application code exists yet. This document defines generic architecture
-questions and boundary rules that future implementation should adapt after a
-user-provided spec and stack decision exist.
+This document records the accepted application baseline derived from the v0.2
+seed specification. No application code exists yet. Component names describe
+intended boundaries, not implemented services.
 
-## Discovery Before Shape
+## Architecture Goals
 
-Before proposing implementation shape, identify:
+- Run the complete personal workflow locally.
+- Keep product rules independent from frameworks and providers.
+- Separate interactive HTTP work from retryable generation work.
+- Preserve user, profile, application, run, and artifact ownership boundaries.
+- Make LLM, storage, and renderer implementations replaceable.
+- Allow future demo deployment without embedding single-user assumptions in the
+  domain model.
+- Prefer the smallest useful vertical slice over speculative scaffolding.
 
-- Product surfaces: browser, mobile, desktop, CLI, API, worker, or service.
-- Runtime stack: language, framework, database, queues, providers, and hosting.
-- Core domains: the product concepts that deserve stable names and contracts.
-- Boundary inputs: user input, API requests, webhooks, jobs, files, credentials,
-  provider payloads, and environment configuration.
-- Validation ladder: the smallest checks that can prove the selected stack.
-
-Record stack choices in `docs/decisions/` when they meaningfully constrain
-future work.
-
-## Default Layering
+## Runtime Components
 
 ```text
-domain
-  <- application
-      <- infrastructure
-          <- interface
-              <- app surfaces
+TanStack Start web app
+        |
+        | REST + authenticated artifact access
+        v
+NestJS API entrypoint
+        |
+        +---- PostgreSQL via Prisma
+        |
+        +---- Redis / BullMQ ----> NestJS worker entrypoint
+        |                               |
+        |                               +---- LLM provider gateway
+        |                               +---- resume generation
+        |                               +---- Playwright renderer
+        |
+        +---- storage abstraction ----> MinIO
 ```
 
-## Candidate Structure
+The API and worker use the same NestJS codebase with separate process
+entrypoints. A separate `apps/worker` is not introduced unless runtime evidence
+shows that shared packaging is harmful.
+
+## Intended Monorepo
 
 ```text
-app/
-  domain/
-    entities/
-    value-objects/
-    repositories/
-    services/
+apps/
+  web/        TanStack Start browser application
+  api/        NestJS API and worker entrypoints
 
-  application/
-    commands/
-    queries/
-    handlers/
+packages/
+  contracts/  Boundary schemas and shared API/event types
+  db/         Prisma schema, migrations, client, and repositories
+  agent/      Staged analysis, planning, and generation orchestration
+  resume/     Resume domain, evidence trace, and validation rules
+  render/     ATS HTML/CSS template and PDF rendering
+  llm/        Provider-independent model gateway
+  storage/    Object-storage interface and MinIO implementation
+  config/     Parsed environment configuration
 
-  infrastructure/
-    database/
-    logging/
-    notifications/
-
-  interface/
-    controllers/
-    dto/
-    presenters/
-    routes/
-    middlewares/
-
-surfaces/
-  browser/
-  mobile/
-  desktop/
-  cli/
+infra/
+  docker/     Local PostgreSQL, Redis, and MinIO
+  scripts/    Local service and bucket setup
+  env/        Environment examples without secrets
 ```
 
-This is a thinking template, not a scaffold. Create real folders only when a
-story enters implementation and the selected stack needs them.
+This structure is a boundary map. Directories are created only when a selected
+story needs them.
 
-## Dependency Rule
+## Dependency Direction
 
-Inner layers must not depend on outer layers.
+```text
+domain <- application <- infrastructure <- interface <- app surfaces
+```
 
-| Layer | May depend on | Must not depend on |
+| Layer | Responsibility | Must not depend on |
 | --- | --- | --- |
-| domain | nothing project-external except tiny pure utilities | framework, database, UI, provider, process/env |
-| application | domain | framework, UI, provider, database concrete clients |
-| infrastructure | domain, application | interface controllers or UI |
-| interface | all backend layers | UI state or platform shell assumptions |
-| app surfaces | API contracts and app-facing clients | domain internals directly |
+| Domain | Evidence, claim risk, resume, application, and status rules | NestJS, TanStack, Prisma, Redis, MinIO, provider SDKs |
+| Application | Commands, queries, staged use cases, and ports | Concrete database, queue, storage, or LLM clients |
+| Infrastructure | Prisma, BullMQ, MinIO, providers, Playwright | Browser state or interface controllers |
+| Interface | HTTP DTOs, authentication guards, job processors | UI implementation details |
+| Web surface | User workflows and API client | Domain internals or database types |
 
-## Parse-First Boundary Rule
+Shared contracts must represent boundary data, not expose Prisma records as the
+public API.
 
-Unknown data must be parsed at boundaries before it enters inner code.
+## Primary Data Flow
 
-Boundaries include:
+```text
+JD input
+  -> boundary parsing and file extraction
+  -> immutable JD source
+  -> queued JD analysis
+  -> reviewed analysis
+  -> queued tailoring plan
+  -> reviewed plan
+  -> queued resume package
+  -> versioned manual edit
+  -> queued PDF render
+  -> selected application artifact
+```
 
-- HTTP request bodies, params, and query strings.
-- Session payloads and identity claims.
+Each asynchronous attempt creates a new `GenerationRun`. Failed or partial
+outputs do not advance the application status.
+
+## State Ownership
+
+PostgreSQL owns:
+
+- Users and refresh-token records.
+- Career-profile versions and active-profile selection.
+- Job applications and normalized JD text.
+- JD analyses and tailoring plans.
+- Resume versions and application status.
+- Generation-run and artifact metadata.
+- Prompt identifiers and versions used by runs.
+
+MinIO owns:
+
+- Original uploaded documents.
+- Original profile YAML snapshots.
+- Generated YAML, JSON, Markdown, reports, traces, and PDFs.
+
+Redis/BullMQ owns transient queue state. Redis is not the source of truth for
+product records or completed artifacts.
+
+## Boundary Parsing
+
+All unknown data is parsed before entering inner layers:
+
+- HTTP bodies, params, query strings, and upload metadata.
 - Environment variables.
-- Database rows returned from external clients.
-- Platform shell payloads.
-- Deep links, tokens, and signed URLs.
-- Provider webhooks, events, and async payloads.
+- JWT claims and refresh-token input.
+- Prisma rows returned from infrastructure.
+- Queue job payloads.
+- LLM structured output.
+- MinIO object metadata.
+- Parsed PDF and DOCX text.
 
 Target flow:
 
 ```text
-unknown input
-  -> parser
-  -> typed DTO or command
-  -> application use case
-  -> domain object/value object
+unknown -> schema parser -> typed command or DTO -> use case -> domain object
 ```
 
-Inner layers should work with meaningful product types such as `UserId`,
-`AccountId`, `WorkspaceId`, `Role`, `DateRange`, or domain-specific IDs,
-rather than repeatedly validating raw strings.
+LLM output is always untrusted input. It must pass structural validation and
+evidence-policy checks before becoming a valid analysis, plan, or resume.
 
-## Command/Query Boundary
+## Security and Privacy
 
-If the product has both reads and writes, keep command/query separation clear at
-the code level even when the storage layer is simple:
+- Public signup is disabled in v1.
+- The seed administrator is created from environment configuration.
+- Access tokens are short-lived.
+- Refresh tokens are hashed, rotated, and revocable.
+- Secrets and raw credentials are never logged.
+- Artifact access is scoped to the owning user and domain record.
+- Personal source data must not enter demo fixtures or portfolio screenshots.
+- Operational logs and product audit/history records remain distinct.
 
-- Commands mutate state and own audit side effects.
-- Queries read state and format for consumers.
-- Shared domain rules live in domain/application, not controllers.
+Authentication transport details require a dedicated high-risk decision before
+implementation.
 
-## Observability Contract
+## Observability
 
-The future server should emit one canonical JSON log line per request with:
+The server should emit one canonical structured request log with timestamp,
+level, request ID, user ID when known, action, duration, status code, and
+message.
 
-- timestamp
-- level
-- request_id
-- user_id when known
-- action
-- duration_ms
-- status_code
-- message
+Generation runs additionally record:
 
-Audit logs are product records. Application logs are operational records. Do not
-use one as a substitute for the other.
+- Run type and owning record.
+- Status and attempt.
+- Provider and model.
+- Prompt ID and version.
+- Duration.
+- Non-sensitive failure category and summary.
+- Produced artifact references.
+
+## Validation Shape
+
+Expected proof layers are:
+
+- Unit: evidence policy, claim risk, status transitions, and pure formatting.
+- Integration: Prisma constraints, auth rotation, queue jobs, storage, provider
+  adapters, extraction, and rendering.
+- E2E: login through PDF download and application status.
+- Platform: Docker Compose startup and deployment-specific smoke tests.
+
+Commands are added only when the selected stack is scaffolded.
+
+## Accepted Baseline
+
+- Local-first pnpm/Turborepo monorepo.
+- TanStack Start, TypeScript, and Tailwind CSS for the browser surface.
+- NestJS REST API and same-codebase BullMQ worker entrypoint.
+- PostgreSQL with Prisma.
+- Redis with BullMQ.
+- MinIO behind a storage interface.
+- Provider-independent LLM gateway.
+- HTML/CSS rendered to PDF with Playwright.
+- One `standard_ats` template and a two-page default maximum.
+
+## Unresolved Decisions
+
+These require story-level design before implementation:
+
+- Exact dependency and runtime versions.
+- Browser access-token storage and refresh-token cookie/transport strategy.
+- Exact Prisma schema, indexes, retention, and deletion behavior.
+- MinIO object paths, signed-access behavior, and retention.
+- Canonical editable resume representation and Markdown/JSON synchronization.
+- Profile import through UI versus repository-local development path.
+- Default LLM provider, model, fallback, budgets, and evaluation method.
+- Prompt fixture and regression-evaluation approach.
