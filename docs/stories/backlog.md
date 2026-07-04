@@ -11,7 +11,7 @@ the work is selected or when a product decision needs a durable place to land.
 | Epic | Description | Status |
 | --- | --- | --- |
 | E00 Product foundation | Seed intake, living contracts, workflow and architecture decisions | active |
-| E01 Local application foundation | pnpm/Turborepo, local services, Prisma connection, API and web shells | next candidate |
+| E01 Local application foundation | pnpm/Turborepo, local services, Prisma connection, API and web shells | active |
 | E02 Authentication | Seed administrator, login, protected routes, rotation, logout | unsliced |
 | E03 Career profile vault | YAML validation, normalized versions, active snapshot, history | unsliced |
 | E04 JD workspace | Text/PDF/DOCX intake, extraction, dashboard, metadata, archive | unsliced |
@@ -23,19 +23,28 @@ the work is selected or when a product decision needs a durable place to land.
 | E10 Provider and prompt operations | LLM adapters, prompt versions, failure handling, evaluation | unsliced |
 | E11 Portfolio readiness | Sample-data demo, deployment guide, privacy-safe case study | deferred |
 
-## Next Candidate Slice
+## Implemented Foundation Slice
 
 **Monorepo foundation**
 
-Create only:
+Implemented by `US-001`:
 
 - Root pnpm workspace and Turborepo configuration.
-- `apps/web` and `apps/api` shells.
-- Shared root quality scripts.
-- Documented runtime requirements.
-- A web-to-API health smoke path.
+- Pinned Node, pnpm, Turborepo, and Prettier versions.
+- Shared root format, build, lint, typecheck, and test commands.
+- Executable workspace-configuration contract tests.
+- Dependency cooldown, frozen-lockfile, peer, and audit proof.
+
+## Next Candidate Slice
+
+**NestJS API shell**
+
+Add the first real workspace package with:
+
+- NestJS application entrypoint.
+- Parsed environment configuration.
+- Health endpoint.
+- Unit and HTTP integration proof.
 
 Keep PostgreSQL schema, authentication, queues, storage integration, and domain
-CRUD out of this first slice. The feature-intake rules allow this bounded
-initial scaffold to remain a tiny lane when it does not introduce those
-behaviors.
+CRUD out of the API-shell slice.

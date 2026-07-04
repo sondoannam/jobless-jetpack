@@ -10,3 +10,9 @@ dist/
 # Downloaded Harness CLI binary for installed project instances.
 scripts/bin/harness-cli
 scripts/bin/harness-cli.exe
+
+# JavaScript and Turborepo workspace output.
+node_modules/
+.pnpm-store/
+.turbo/
+coverage/

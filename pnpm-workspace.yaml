@@ -1,0 +1,9 @@
+packages:
+  - apps/*
+  - packages/*
+
+nodeVersion: 24.14.1
+engineStrict: true
+sharedWorkspaceLockfile: true
+minimumReleaseAge: 1440
+minimumReleaseAgeStrict: true

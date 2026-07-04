@@ -112,8 +112,26 @@ framework.
 
 ## Development
 
-Application setup commands will be added with the first foundation story. Until
-then, there is no honest `dev`, `build`, `lint`, or product-test command to run.
+Install the pinned workspace tooling:
 
-The next candidate slice is the pnpm/Turborepo monorepo foundation, kept
-separate from authentication and domain behavior.
+```bash
+pnpm install --frozen-lockfile
+```
+
+Root workspace commands:
+
+```bash
+pnpm format:check
+pnpm build
+pnpm lint
+pnpm typecheck
+pnpm test
+```
+
+The root pnpm/Turborepo contract is implemented. No application package exists
+yet, so Turborepo correctly reports zero package tasks until the API or web
+shell is selected and added.
+
+The next candidate slice is the NestJS API shell with an environment parser and
+health endpoint. Database, queue, storage, authentication, and domain behavior
+remain separate stories.

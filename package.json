@@ -1,0 +1,26 @@
+{
+  "name": "jobless-jetpack",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Local-first, evidence-backed job application cockpit.",
+  "license": "UNLICENSED",
+  "engines": {
+    "node": ">=24.14.0 <25",
+    "pnpm": "11.7.0"
+  },
+  "packageManager": "pnpm@11.7.0",
+  "scripts": {
+    "build": "turbo run build",
+    "dev": "turbo run dev",
+    "format": "prettier --write package.json pnpm-workspace.yaml turbo.json \"tests/**/*.mjs\"",
+    "format:check": "prettier --check package.json pnpm-workspace.yaml turbo.json \"tests/**/*.mjs\"",
+    "lint": "pnpm format:check && turbo run lint",
+    "test": "pnpm test:workspace && turbo run test",
+    "test:workspace": "node --test tests/workspace-config.test.mjs",
+    "typecheck": "turbo run typecheck"
+  },
+  "devDependencies": {
+    "prettier": "3.9.4",
+    "turbo": "2.10.2"
+  }
+}
