@@ -51,6 +51,7 @@ test("pnpm workspace discovers app and package directories with safety settings"
     "sharedWorkspaceLockfile: true",
     "minimumReleaseAge: 1440",
     "minimumReleaseAgeStrict: true",
+    '"@scarf/scarf": false',
   ]) {
     assert.match(workspace, new RegExp(expected.replaceAll("*", "\\*")));
   }

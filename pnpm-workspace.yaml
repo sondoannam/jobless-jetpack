@@ -7,3 +7,5 @@ engineStrict: true
 sharedWorkspaceLockfile: true
 minimumReleaseAge: 1440
 minimumReleaseAgeStrict: true
+allowBuilds:
+  "@scarf/scarf": false
